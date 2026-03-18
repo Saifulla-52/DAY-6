@@ -1,0 +1,73 @@
+data=input("Enter transaction amounts separated by spaces: ")
+count=1
+for ch in data:
+    if ch==" ":
+        count+=1
+
+transactions=[0]*count
+number=""
+index=0
+
+for ch in data:
+    if ch!=" ":
+        number+=ch
+    else:
+        transactions[index]=int(number)
+        index+=1
+        number=""
+
+transactions[index]=int(number)
+
+categories={
+    "normal":[],"large":[],"high_risk":[],"invalid":[]
+}
+
+total=0
+num_transactions=0
+
+for t in transactions:
+    num_transactions=num_transactions+1
+    if t<=0:
+        categories["invalid"].append(t)
+    elif t<=500:
+        categories["normal"].append(t)
+        total=total+t
+    elif t<=2000:
+        categories["large"].append(t)
+        total=total+t
+    else:
+        categories["high_risk"].append(t)
+        total=total+t
+
+high_count=0
+for x in categories["high_risk"]:
+    high_count=high_count+1
+frequent=False
+if num_transactions>5:
+    frequent=True
+large_spending=False
+if total>5000:
+    large_spending=True
+suspicious=False
+if high_count>=3:
+    suspicious=True
+risk="Low Risk"
+if suspicious==True:
+    risk="High Risk"
+elif frequent==True or large_spending==True:
+    risk="Moderate Risk"
+
+summary=(num_transactions,total)
+
+valid_transactions=[x for x in transactions if x>0]
+
+print("Transaction Report")
+print("Normal:",categories["normal"])
+print("Large:",categories["large"])
+print("High Risk:",categories["high_risk"])
+print("Invalid:",categories["invalid"])
+print("Total transaction value:",total)
+print("Number of transactions:",num_transactions)
+print("Summary:",summary)
+print("Valid transactions:",valid_transactions)
+print("Final Risk Classification:",risk)
